@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+  <script>
+    const GIPHY_URL =
+      "https://api.giphy.com/v1/gifs/search?api_key=B3x6H1JGy4ZX5ILUQ3tqbPxWC40uUxwb&q=cats&limit=9&offset=0&rating=g&lang=en";
+
+    fetch(GIPHY_URL)
+      .then((response) => response.json())
+      .then((result) => console.log(result.data));
+  </script>
+</html>
