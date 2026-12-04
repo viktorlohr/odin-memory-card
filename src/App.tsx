@@ -27,7 +27,9 @@ export default function App() {
   const [alreadyClickedImages, setAlreadyClickedImages] = useState<string[]>(
     [],
   );
-  const [canTry, setCanTry] = useState<boolean>(true);
+  const [canTry, setCanTry] = useState<boolean>(false);
+
+  const [btnText, setBtnText] = useState("Load Images");
 
   useEffect(() => {
     if (images.length === 0 && canTry) {
@@ -59,6 +61,8 @@ export default function App() {
       }
       setScore(0);
       setImages([]); // makes sure that effect runs
+      setCanTry(false);
+      setBtnText("Too bad! Click to load new images.");
       return;
     }
 
@@ -70,6 +74,10 @@ export default function App() {
       setScore(score + 1);
       setImages([]);
       setAlreadyClickedImages([]);
+      setCanTry(false);
+      setBtnText(
+        "Success! Click here to load new images and continue increasing your score.",
+      );
       return;
     }
 
@@ -78,31 +86,42 @@ export default function App() {
   }
 
   return (
-    <>
-      <h1 className="text-3xl">Memory Card Game</h1>
-      <h2 className="text-2xl">
-        Get points for <em>not</em> clicking a card twice
-      </h2>
-      <div className="flex flex-col">
-        <span>Score: {score}</span>
-        <span>Best score: {bestScore}</span>
+    <div className="p-5 flex flex-col">
+      <div className="flex justify-between p-5">
+        <div className="flex flex-col">
+          <h1 className="text-3xl">Memory Card Game</h1>
+          <h2 className="text-2xl">
+            Get points for <em>not</em> clicking an image twice!
+          </h2>
+        </div>
+
+        <div className="flex flex-col">
+          <span>Score: {score}</span>
+          <span>Best score: {bestScore}</span>
+        </div>
       </div>
-      <div className="grid grid-cols-3 grid-rows-3 gap-5">
-        {images.length !== 0 ? (
-          images.map((url) => (
+      {images.length !== 0 && canTry ? (
+        <div className="grid grid-cols-3 grid-rows-3 gap-5 p-5 place-items-center">
+          {" "}
+          {images.map((url) => (
             <img
               key={url}
               className="max-h-50 rounded-xl shadow-2xl"
               onClick={() => handleClick(url)}
               src={url}
             />
-          ))
-        ) : (
-          <button onClick={() => setCanTry(true)}>
-            Something went wrong. Try loading images again.
+          ))}
+        </div>
+      ) : (
+        <div className="flex justify-center">
+          <button
+            className="rounded-xl shadow-xl bg-sky-700 p-4 max-w-100"
+            onClick={() => setCanTry(true)}
+          >
+            {btnText}
           </button>
-        )}
-      </div>
-    </>
+        </div>
+      )}
+    </div>
   );
 }

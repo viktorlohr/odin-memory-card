@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+:root {
+  background-color: rgb(8, 45, 81);
+  color: rgb(202, 227, 252);
+}
+
+em {
+  font-weight: bold;
+}
